@@ -244,6 +244,13 @@
     filter:drop-shadow(0 0 18px rgba(233,198,122,.14));}
   footer .fline{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--soft);margin-bottom:30px}
   footer .fcopy{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:rgba(139,135,127,.5)}
+  /* Enlace del pie (Instagram), copiado tal cual de gorra.html para que las dos paginas
+     se vean iguales: oro, mayusculas, subrayado solo al pasar por encima. */
+  footer .fwa{display:inline-block;text-decoration:none;
+    font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--goldh);
+    border-bottom:1px solid transparent;padding-bottom:5px;transition:border-color .45s ease}
+  footer .fwa:hover,footer .fwa:focus-visible{border-bottom-color:rgba(190,178,158,.55)}
+  footer .flinks{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:30px}
 
   /* ==== SEMENTALES · UMBRILLIO (cinematografica) ==== */
   section.stallion{position:relative;z-index:10;background:#000;
@@ -422,6 +429,12 @@
   <footer id="contacto">
     <div class="fmark">RASH</div>
     <div class="fline">Sport Horses · Cría — Análisis — Competición — Atelier — Joyería</div>
+    <!-- Hasta el 17-11-2026 el menu "CONTACTO" bajaba aqui y no habia ningun contacto.
+         Instagram de RASH Sport Horses (1.100 seguidores). Mismo estilo .fwa que en gorra.html. -->
+    <div class="flinks">
+      <a class="fwa" target="_blank" rel="noopener"
+         href="https://www.instagram.com/rash_sport_horses/">Instagram · @rash_sport_horses</a>
+    </div>
     <div class="fcopy">© 2026 RASH Group · Todos los derechos reservados</div>
   </footer>
 
