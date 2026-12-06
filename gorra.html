@@ -367,6 +367,12 @@
      mide su texto (en bloque mediria todo el ancho) y entre ellos van 14 px, no los 30 de abajo. */
   footer .flinks{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:30px}
   footer .flinks .fwa{margin-bottom:0}
+  /* Enlaces legales (desde el 6-12-2026): aviso legal, condiciones y privacidad. Van en el pie,
+     pequeños y en el mismo gris del ©: tienen que estar (la ley y Meta los piden) sin pesar. */
+  footer .flegal{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin:0 0 14px;
+    font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+  footer .flegal a{color:rgba(139,135,127,.9);text-decoration:none;transition:color .3s}
+  footer .flegal a:hover{color:var(--goldh)}
   /* .9 y no .5: a 9 px sobre negro, con .5 el © daba un contraste de 2,2:1 (Lighthouse lo
      marcaba como ilegible); con .9 sale ~4,8:1 y sigue siendo la línea más discreta del pie. */
   footer .fcopy{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:rgba(139,135,127,.9)}
@@ -949,6 +955,7 @@
   .pedido-ir{width:100%;margin-top:6px;font-family:inherit;cursor:pointer}
   .pedido-ir[disabled]{opacity:.5;cursor:default}
   .pedido-pie{margin-top:14px;font-size:11px;letter-spacing:.04em;color:#57544d;line-height:1.6}
+  .pedido-pie a{color:#8b877f;text-decoration:none;border-bottom:1px solid #2a2721}
   .pedido-err{margin-top:14px;font-size:12px;color:#c9bfae;line-height:1.6}
   .pedido-err a{color:var(--goldh)}
   body.pedido-abierto{overflow:hidden}
@@ -1349,7 +1356,8 @@
       <label>Teléfono<input name="Teléfono" type="tel" required autocomplete="tel"></label>
       <label>Email<input name="email" type="email" required autocomplete="email"></label>
       <button type="submit" class="gcta pedido-ir" id="pedidoIr">Continuar al pago</button>
-      <div class="pedido-pie">Después pagas con tarjeta en la página segura de SumUp. Tus datos solo se usan para enviarte el pedido.</div>
+      <div class="pedido-pie">Después pagas con tarjeta en la página segura de SumUp. Tus datos solo se usan para enviarte el pedido
+        (<a href="/privacidad.html" target="_blank" rel="noopener">privacidad</a> · <a href="/condiciones.html" target="_blank" rel="noopener">condiciones</a>).</div>
       <div class="pedido-err" id="pedidoErr" hidden>No se ha podido enviar. <a id="pedidoWa" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>: el mensaje ya lleva tus datos.</div>
     </form>
   </div>
@@ -1373,6 +1381,11 @@
       <a class="fwa" target="_blank" rel="noopener"
          href="https://www.instagram.com/rash_sport_horses/">Instagram · @rash_sport_horses</a>
     </div>
+    <nav class="flegal" aria-label="Información legal">
+      <a href="/condiciones.html">Condiciones de compra</a>
+      <a href="/privacidad.html">Privacidad</a>
+      <a href="/aviso-legal.html">Aviso legal</a>
+    </nav>
     <div class="fcopy">© 2026 RASH Group · Todos los derechos reservados</div>
   </footer>
 
