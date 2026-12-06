@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RASH Ferro · Xanthos y Balios · gorras de edición</title>
-<meta name="description" content="Gorras RASH Ferro hechas por encargo: seis paneles, cabeza de caballo bordada en hilo plata, visera plana o curva. Edición 2026. Desde 55 €." />
+<title>RASH Ferro · Ónix y Nox · gorras de edición</title>
+<meta name="description" content="Gorras RASH Ferro hechas por encargo: seis paneles, cabeza de caballo bordada en hilo plata, visera plana o curva. Edición 2026. Desde 49 €." />
 <link rel="canonical" href="https://rashferro.com/gorra.html" />
 
 <!-- FICHA AL COMPARTIR EL ENLACE (WhatsApp, Instagram, Telegram, Facebook, Google).
@@ -14,8 +14,8 @@
      la imagen para pintar la ficha. Si algun dia cambia el dominio, se cambian aqui. -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="RASH Ferro" />
-<meta property="og:title" content="Xanthos y Balios · gorras RASH Ferro" />
-<meta property="og:description" content="Edición corta hecha por encargo. Seis paneles, hilo plata, visera plana o curva. Desde 55 €." />
+<meta property="og:title" content="Ónix y Nox · gorras RASH Ferro" />
+<meta property="og:description" content="Edición corta hecha por encargo. Seis paneles, hilo plata, visera plana o curva. Desde 49 €." />
 <meta property="og:url" content="https://rashferro.com/gorra.html" />
 <meta property="og:image" content="https://rashferro.com/img/og-gorra.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -35,7 +35,7 @@
   "@graph": [
     {
       "@type": "Product",
-      "name": "Gorra Xanthos · RASH Ferro",
+      "name": "Gorra Ónix · RASH Ferro",
       "image": ["https://rashferro.com/spin360/17.jpg", "https://rashferro.com/img/og-gorra.jpg"],
       "description": "Gorra de seis paneles de sarga de lana, costura de aguja doble y cabeza de caballo facetada bordada en hilo plata. Visera plana con seis pespuntes y cierre trasero snapback. Hecha por encargo, envío desde España. Edición 2026.",
       "brand": { "@type": "Brand", "name": "RASH Ferro" },
@@ -53,7 +53,7 @@
     },
     {
       "@type": "Product",
-      "name": "Gorra Balios · RASH Ferro",
+      "name": "Gorra Nox · RASH Ferro",
       "image": ["https://rashferro.com/spin360-visera/08.jpg", "https://rashferro.com/img/og-gorra.jpg"],
       "description": "Gorra de seis paneles de sarga de poliéster con la cabeza de caballo facetada bordada en hilo plata sobre paño negro. Visera curva, perfil bajo y cierre trasero. Hecha por encargo, envío desde España. Edición 2026.",
       "brand": { "@type": "Brand", "name": "RASH Ferro" },
@@ -63,7 +63,7 @@
       "offers": {
         "@type": "Offer",
         "url": "https://rashferro.com/gorra.html#gorra2",
-        "price": "55",
+        "price": "49",
         "priceCurrency": "EUR",
         "availability": "https://schema.org/InStock",
         "itemCondition": "https://schema.org/NewCondition"
@@ -912,6 +912,47 @@
   .gcta:hover,.gcta:focus-visible{background:var(--gold);color:#0a0906}
   .gnota{margin-top:16px;font-size:11px;letter-spacing:.06em;color:#57544d}
 
+  /* --- el panel del pedido (desde el 6-12-2026) ---------------------------------------
+     Se abre al pulsar "Hacer pedido" (ver `abrePedido` en el guion del visor). En el móvil
+     sube desde abajo como una hoja; en monitor queda centrado. Mismo negro, mismas fuentes,
+     mismo botón: no es una ventana de otra aplicación, es la misma página. z-index 50 = por
+     encima del menú (30), las barras (35) y el loader (40). */
+  .pedido{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+  .pedido[hidden]{display:none}
+  .pedido-velo{position:absolute;inset:0;background:rgba(2,2,3,.8)}
+  .pedido-caja{position:relative;width:min(100%,460px);max-height:94vh;overflow:auto;
+    -webkit-overflow-scrolling:touch;background:#0a0906;border:1px solid #1d1b16;
+    padding:34px 26px 24px;color:var(--ink)}
+  @media (min-width:640px){
+    .pedido{align-items:center}
+    .pedido-caja{padding:42px 44px 32px}
+  }
+  .pedido-x{position:absolute;top:8px;right:10px;background:none;border:0;color:#787164;
+    font-size:28px;line-height:1;padding:6px 10px;cursor:pointer}
+  .pedido-x:hover{color:var(--goldh)}
+  .pedido-marca{font-size:10px;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:#787164}
+  .pedido-tit{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:28px;margin:10px 0 2px;color:var(--ink)}
+  .pedido-que{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#787164;margin-bottom:24px}
+  .pedido-caja label{display:block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;
+    color:#787164;margin-bottom:16px}
+  /* 16 px en los campos: por debajo, iOS hace zoom al tocar y descoloca el panel. */
+  .pedido-caja input:not([type=hidden]):not(.pedido-bot){display:block;width:100%;margin-top:6px;
+    padding:10px 0;background:transparent;border:0;border-bottom:1px solid #2a2721;border-radius:0;
+    color:var(--ink);font:400 16px/1.3 'Manrope',sans-serif;letter-spacing:.02em;
+    text-transform:none;outline:none}
+  .pedido-caja input:focus{border-bottom-color:var(--gold)}
+  /* Dos columnas IGUALES: con la izquierda más estrecha, "CÓDIGO POSTAL" partía en dos líneas
+     en el móvil y su campo quedaba más bajo que el de "CIUDAD". `align-items:end` por si algún
+     idioma del navegador alarga una etiqueta: los campos se alinean por abajo igualmente. */
+  .pedido-2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:end}
+  .pedido-bot{display:none}                      /* cebo para robots (Web3Forms): nadie lo ve */
+  .pedido-ir{width:100%;margin-top:6px;font-family:inherit;cursor:pointer}
+  .pedido-ir[disabled]{opacity:.5;cursor:default}
+  .pedido-pie{margin-top:14px;font-size:11px;letter-spacing:.04em;color:#57544d;line-height:1.6}
+  .pedido-err{margin-top:14px;font-size:12px;color:#c9bfae;line-height:1.6}
+  .pedido-err a{color:var(--goldh)}
+  body.pedido-abierto{overflow:hidden}
+
   /* (Aqui se probo poner el precio y el boton en dos columnas, para rellenar el hueco negro
      que queda a la derecha del boton. No vale: la columna de texto mide 385 px, asi que cada
      mitad sale a 179 px y "Pedir por WhatsApp" -- que pide 255 px -- se parte en dos lineas y
@@ -1073,9 +1114,14 @@
       <!-- Aqui ponia "Private Release" y no lo es: se vende abierto a quien entre en la
            pagina. La cejilla (.grel) se queda en el CSS, sin usar, por si algun dia hay una
            palabra VERDAD que poner ahi. -->
-      <h2>Xanthos <i class="wmk" role="img" aria-label="RASH"></i></h2>
+      <!-- NOMBRES: hasta el 6-12-2026 eran Xanthos (esta) y Balios (la segunda), los caballos de
+           Aquiles. Barbara: "entre griego, italiano y eso, lo veo demasiado" -> ahora ONIX y NOX
+           (piedra negra / noche en latin: cortos, de lujo, casan con "Ferro" = hierro). El nombre
+           sale en 8 sitios: <title>, og:title (aqui y en index.html), los 2 "name" del JSON-LD,
+           los 2 <h2> y los 2 mensajes de WhatsApp (ahi va codificado: Ónix = %C3%93nix). -->
+      <h2>Ónix <i class="wmk" role="img" aria-label="RASH"></i></h2>
       <div class="grule" aria-hidden="true"></div>
-      <!-- Aqui ponia "· 20 unidades" (y en el de Balios, y en la description de arriba).
+      <!-- Aqui ponia "· 20 unidades" (y en el de Nox, y en la description de arriba).
            Quitado el 22-10-2026 a peticion de Barbara: no quiere prometer un numero. Si algun
            dia vuelve a haber tirada cerrada, se pone AQUI y en los otros dos sitios a la vez. -->
       <div class="gedic">Edición 2026</div>
@@ -1152,9 +1198,10 @@
 
       <!-- DESTINO DEL PEDIDO: WhatsApp, +34 635 393 723.
            Va como `href` de verdad en el HTML, NO puesto por el guion: si el JavaScript falla o
-           tarda, el único botón de la página tiene que seguir llevando a algún sitio. El día que
-           haya enlace de pago (Stripe/SumUp) se pega en la constante `PAGO` del final y ese
-           manda; mientras tanto, WhatsApp.
+           tarda, el único botón de la página tiene que seguir llevando a algún sitio. Los enlaces
+           de pago (SumUp) van en el `cfg` de cada gorra al final del guion del visor (`pago:`) y
+           la clave del formulario de envío en `FORM_KEY`; con las dos cosas puestas, ese botón
+           manda; sin ellas, WhatsApp.
            El mensaje del BOTON va ya con la plantilla de datos de envio (nombre, direccion,
            CP+ciudad, telefono) para no tener que pedirlos uno a uno por chat. Si cambia el
            precio, ojo: aparece DOS veces, en la cifra visible y dentro de este mensaje.
@@ -1163,7 +1210,7 @@
            El texto va PRERRELLENADO a propósito: el mensaje llega diciendo qué gorra y a qué
            precio, así que ni el cliente tiene que explicarse ni hay que preguntarle. -->
       <a class="gcta" id="gcta" target="_blank" rel="noopener"
-         href="https://wa.me/34635393723?text=Hola%20RASH.%20Quiero%20pedir%20la%20gorra%20Xanthos%20%E2%80%94%2065%20%E2%82%AC%2C%20talla%20%C3%BAnica.%0A%0ANombre%20y%20apellidos%3A%0ADirecci%C3%B3n%3A%0AC%C3%B3digo%20postal%20y%20ciudad%3A%0ATel%C3%A9fono%3A">Pedir por WhatsApp</a>
+         href="https://wa.me/34635393723?text=Hola%20RASH.%20Quiero%20pedir%20la%20gorra%20%C3%93nix%20%E2%80%94%2065%20%E2%82%AC%2C%20talla%20%C3%BAnica.%0A%0ANombre%20y%20apellidos%3A%0ADirecci%C3%B3n%3A%0AC%C3%B3digo%20postal%20y%20ciudad%3A%0ATel%C3%A9fono%3A">Pedir por WhatsApp</a>
       <div class="gnota" id="gnota">Hecha por encargo · envío desde España</div>
     </div>
 
@@ -1199,7 +1246,7 @@
     </div>
 
     <header class="ghead">
-      <h2>Balios <i class="wmk" role="img" aria-label="RASH"></i></h2>
+      <h2>Nox <i class="wmk" role="img" aria-label="RASH"></i></h2>
       <div class="grule" aria-hidden="true"></div>
       <div class="gedic">Edición 2026</div>
     </header>
@@ -1256,19 +1303,56 @@
         <li><b>Visera</b><span>Curva</span></li>
       </ul>
 
-      <!-- PRECIO: 55 €, confirmado por Rashid. Es DISTINTO del de la primera (65 €), asi que
-           ojo al copiar de un bloque al otro. La cifra esta en DOS sitios y los dos tienen que
-           cuadrar: aqui abajo y dentro del texto del mensaje de WhatsApp (va codificado en la
-           URL: %2055%20%E2%82%AC = " 55 €"). Si se cambia uno y el otro no, el cliente ve un
-           precio en la pagina y escribe otro distinto en el mensaje. -->
-      <div class="gprecio">55&nbsp;€<small>Talla única · visera curva</small></div>
+      <!-- PRECIO: 49 €, PRECIO DE LANZAMIENTO (decidido 4-12-2026; antes 55 €, coste 35 €).
+           Cuando arranque la venta vuelve a 55: cambiar la cifra aqui, en el mensaje de WhatsApp
+           de abajo (va codificado en la URL: %2049%20%E2%82%AC = " 49 €"), en el JSON-LD de la
+           cabecera ("price") y en los "Desde 49 €" de description/og (aqui y en index.html), y
+           quitar "precio de salida" del <small> (en movil 375 px solo cabe UNA linea de 11 px con
+           ese espaciado: "Precio de lanzamiento · talla unica" partia en dos). Es DISTINTO del de la primera
+           (65 €), asi que ojo al copiar de un bloque al otro. Si se cambia un sitio y otro no, el
+           cliente ve un precio en la pagina y escribe otro distinto en el mensaje. -->
+      <div class="gprecio">49&nbsp;€<small>Talla única · precio de salida</small></div>
 
       <a class="gcta" id="bcta" target="_blank" rel="noopener"
-         href="https://wa.me/34635393723?text=Hola%20RASH.%20Quiero%20pedir%20la%20gorra%20Balios%20%E2%80%94%2055%20%E2%82%AC%2C%20talla%20%C3%BAnica.%0A%0ANombre%20y%20apellidos%3A%0ADirecci%C3%B3n%3A%0AC%C3%B3digo%20postal%20y%20ciudad%3A%0ATel%C3%A9fono%3A">Pedir por WhatsApp</a>
+         href="https://wa.me/34635393723?text=Hola%20RASH.%20Quiero%20pedir%20la%20gorra%20Nox%20%E2%80%94%2049%20%E2%82%AC%2C%20talla%20%C3%BAnica.%0A%0ANombre%20y%20apellidos%3A%0ADirecci%C3%B3n%3A%0AC%C3%B3digo%20postal%20y%20ciudad%3A%0ATel%C3%A9fono%3A">Pedir por WhatsApp</a>
       <div class="gnota" id="bnota">Hecha por encargo · envío desde España</div>
     </div>
 
   </section>
+
+  <!-- EL PEDIDO (desde el 6-12-2026). Un solo panel para las dos gorras; oculto hasta que se
+       pulsa "Hacer pedido", y ese botón sólo existe cuando hay enlace de pago y clave del
+       formulario (ver FORM_KEY en el guion del visor). Los campos ocultos los rellena el guion
+       con la gorra elegida. El `action` apunta a Web3Forms de verdad: sin JavaScript el
+       formulario también funciona (manda y redirige al pago). `email` va en minúscula a
+       propósito: Web3Forms lo usa como "responder a", así que contestar al cliente es darle a
+       Responder en el correo. -->
+  <div class="pedido" id="pedido" hidden>
+    <div class="pedido-velo" data-cierra></div>
+    <form class="pedido-caja" id="pedidoForm" method="POST" action="https://api.web3forms.com/submit" novalidate>
+      <button type="button" class="pedido-x" aria-label="Cerrar" data-cierra>×</button>
+      <div class="pedido-marca">RASH Ferro</div>
+      <h3 class="pedido-tit">Datos de envío</h3>
+      <div class="pedido-que" id="pedidoQue"></div>
+      <input type="hidden" name="access_key" id="pedidoKey" value="">
+      <input type="hidden" name="subject" id="pedidoAsunto" value="">
+      <input type="hidden" name="from_name" value="rashferro.com">
+      <input type="hidden" name="redirect" id="pedidoRedirect" value="">
+      <input type="checkbox" name="botcheck" class="pedido-bot" tabindex="-1" autocomplete="off">
+      <label>Nombre y apellidos<input name="Nombre" required autocomplete="name"></label>
+      <label>Dirección (calle, número, piso)<input name="Dirección" required autocomplete="street-address"></label>
+      <div class="pedido-2">
+        <label>Código postal<input name="Código postal" required inputmode="numeric" autocomplete="postal-code"></label>
+        <label>Ciudad<input name="Ciudad" required autocomplete="address-level2"></label>
+      </div>
+      <label>País<input name="País" required value="España" autocomplete="country-name"></label>
+      <label>Teléfono<input name="Teléfono" type="tel" required autocomplete="tel"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <button type="submit" class="gcta pedido-ir" id="pedidoIr">Continuar al pago</button>
+      <div class="pedido-pie">Después pagas con tarjeta en la página segura de SumUp. Tus datos solo se usan para enviarte el pedido.</div>
+      <div class="pedido-err" id="pedidoErr" hidden>No se ha podido enviar. <a id="pedidoWa" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>: el mensaje ya lleva tus datos.</div>
+    </form>
+  </div>
 
 
   <!-- El menú de arriba tiene un enlace "CONTACTO" que apunta AQUÍ. Hasta ahora aterrizaba en
@@ -1526,9 +1610,71 @@
 /* ============================ EL VISOR DE LA GORRA ============================
    Independiente del guion de la portada: si aquél falla, la gorra sigue girando. */
 (function(){
-  /* ⬇️ EL DIA QUE HAYA ENLACE DE PAGO (Stripe / SumUp), PEGARLO AQUI. Vale para las DOS gorras. */
-  var PAGO = '';
+  /* ⬇️ PAGO Y PEDIDO (desde el 6-12-2026) -------------------------------------------------
+     Hay dos piezas, y las dos tienen que estar para que el botón deje de ir a WhatsApp:
+       1. El ENLACE DE PAGO de cada gorra (SumUp, importe fijo, reutilizable): va en el `cfg`
+          de cada una, abajo del todo (`pago:`). Cobra FR EQUESTRE INVERSION S.L.
+       2. FORM_KEY: la clave de Web3Forms (web3forms.com). La página de pago de SumUp solo pide
+          nombre y tarjeta -- ni dirección ni email --, así que ANTES de pagar el cliente rellena
+          un pequeño formulario y ese formulario llega por email (a la dirección con la que se
+          pidió la clave). Luego pasa al pago.
+     Con FORM_KEY vacía NO cambia nada: el botón sigue siendo "Pedir por WhatsApp". Por eso se
+     puede subir la página antes de tener la clave. */
+  var FORM_KEY = '5beacb84-3536-4c6c-8688-034fd03afe76';   // Web3Forms, pedida el 6-12-2026. Es pública a propósito (va en la página).
+  var NOTA_PAGO = 'Pago seguro con tarjeta · envío incluido · entrega en 1 semana · 14 días para devolverla';
+  var WA = 'https://wa.me/34635393723?text=';
   /* ⬆️ ----------------------------------------------------------------------------------- */
+
+  /* --- el pedido ---------------------------------------------------------------------
+     Un solo panel (#pedido, en el HTML) para las dos gorras: se rellena con la gorra que se
+     pulsó. El formulario se manda con fetch a Web3Forms y, si contesta bien, la página se va
+     al enlace de pago de SumUp EN LA MISMA PESTAÑA (el porqué está en el botón, más abajo).
+     Si el envío falla (sin red, clave caducada...), el pedido no se pierde: aparece un enlace
+     a WhatsApp con los datos ya escritos. */
+  var panel = document.getElementById('pedido'), form = document.getElementById('pedidoForm'),
+      pedidoCfg = null;
+  function abrePedido(cfg){
+    pedidoCfg = cfg;
+    document.getElementById('pedidoQue').textContent = 'Gorra ' + cfg.nombre + ' · ' + cfg.precio + ' €';
+    document.getElementById('pedidoKey').value = FORM_KEY;
+    document.getElementById('pedidoAsunto').value = 'Pedido gorra ' + cfg.nombre + ' · ' + cfg.precio + ' € · rashferro.com';
+    document.getElementById('pedidoRedirect').value = cfg.pago;   // sin JavaScript redirige Web3Forms
+    document.getElementById('pedidoErr').hidden = true;
+    panel.hidden = false;
+    document.body.classList.add('pedido-abierto');
+    setTimeout(function(){ var p = form.querySelector('input[name="Nombre"]'); if (p) p.focus(); }, 80);
+  }
+  function cierraPedido(){
+    panel.hidden = true;
+    document.body.classList.remove('pedido-abierto');
+  }
+  if (panel && form){
+    var cierres = panel.querySelectorAll('[data-cierra]');
+    for (var c = 0; c < cierres.length; c++) cierres[c].addEventListener('click', cierraPedido);
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !panel.hidden) cierraPedido(); });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (!form.reportValidity()) return;          // los avisos los pone el navegador, en el idioma del cliente
+      var ir = document.getElementById('pedidoIr');
+      ir.disabled = true; ir.textContent = 'Enviando…';
+      var datos = new FormData(form);
+      datos.set('Gorra', pedidoCfg.nombre + ' · ' + pedidoCfg.precio + ' €');
+      fetch('https://api.web3forms.com/submit', { method:'POST', body:datos, headers:{ 'Accept':'application/json' } })
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          if (!j.success) throw new Error(j.message || 'web3forms');
+          location.href = pedidoCfg.pago;
+        })
+        .catch(function(){
+          ir.disabled = false; ir.textContent = 'Continuar al pago';
+          var lineas = ['Hola RASH. Quiero pedir la gorra ' + pedidoCfg.nombre + ' — ' + pedidoCfg.precio + ' €.', ''];
+          var campos = ['Nombre', 'Dirección', 'Código postal', 'Ciudad', 'País', 'Teléfono', 'email'];
+          for (var i = 0; i < campos.length; i++) lineas.push(campos[i] + ': ' + (datos.get(campos[i]) || ''));
+          document.getElementById('pedidoWa').href = WA + encodeURIComponent(lineas.join('\n'));
+          document.getElementById('pedidoErr').hidden = false;
+        });
+    });
+  }
 
   /* UNA fabrica, no dos copias. Hay dos gorras en la pagina y son dos MODELOS distintos, pero
      el visor que las ensena es el mismo aparato: gira igual, se amplia igual, descarga igual.
@@ -2220,24 +2366,23 @@
   });
 
   /* --- el botón ------------------------------------------------------------------------
-     Hoy el botón YA FUNCIONA sin tocar nada: lleva a WhatsApp (+34 635 393 723) con el mensaje
-     escrito, y eso está puesto en el `href` del HTML, no aquí.
-
-     ⬇️⬇️  EL DÍA QUE HAYA ENLACE DE PAGO (Stripe / SumUp), PEGARLO AQUÍ  ⬇️⬇️
-     Entre las comillas, y nada más: ni el HTML, ni el botón, ni el aviso de abajo. En cuanto
-     deje de estar vacío, el botón se convierte solo en "Hacer pedido" y va al pago.
-     La constante vive ARRIBA del todo, fuera de la fábrica: es una sola para las dos gorras. */
+     Sin enlace de pago o sin FORM_KEY, el botón es el del HTML: WhatsApp (+34 635 393 723)
+     con el mensaje escrito. Con las dos cosas (ver arriba del todo), se convierte en
+     "Hacer pedido": el clic abre el panel de datos de envío, y el panel, al terminar, lleva
+     al pago. */
   var cta = document.getElementById(cfg.cta), nota = document.getElementById(cfg.nota);
-  if (cta && PAGO){
-    /* El pago MANDA sobre WhatsApp cuando existe: cobra solo, sin conversación.
+  if (cta && cfg.pago && FORM_KEY){
+    /* El `href` apunta al pago DIRECTO: es a donde iría el botón si el guion del pedido
+       fallara (mejor cobrar sin dirección que no cobrar; el nombre sí lo pide SumUp).
        Vuelve a la MISMA pestaña -- se le quita el `target` que trae puesto para WhatsApp.
        Abrir una pasarela en otra pestaña parece más cuidadoso pero en el móvil se lo come el
        bloqueador la mitad de las veces, y una pasarela ya trae su propia vuelta atrás. */
-    cta.href = PAGO;
+    cta.href = cfg.pago;
     cta.removeAttribute('target');
     cta.setAttribute('rel', 'noopener');
     cta.textContent = 'Hacer pedido';
-    if (nota) nota.textContent = 'Pago seguro · edición corta · envío desde España';
+    cta.addEventListener('click', function(e){ e.preventDefault(); abrePedido(cfg); });
+    if (nota) nota.textContent = NOTA_PAGO;
   }
   }
 
@@ -2303,12 +2448,17 @@
     stage:'gstage', img:'gspin', img2:'gspin2', barra:'gcarga', dial:'gdial',
     film:'gfilm', zoom:'gzoom', mas:'gmas', menos:'gmenos', niv:'gniv',
     cta:'gcta', nota:'gnota',
+    /* pago: enlace SumUp de importe FIJO (65 €), reutilizable. El importe vive en SumUp, no
+       aquí: si cambia el precio hay que crear OTRO enlace en SumUp y pegarlo, además de cambiar
+       `precio` (que sólo se enseña en el panel del pedido y en el asunto del email). */
+    nombre:'Ónix', precio:65, pago:'https://pay.sumup.com/r/s/QLJDP75F',
     grande:'spin360', peq:'spin360s', ancho:1260, frente:17, foco:0.49
   });
   montaVisor({
     stage:'bstage', img:'bspin', img2:'bspin2', barra:'bcarga', dial:'bdial',
     film:'bfilm', zoom:'bzoom', mas:'bmas', menos:'bmenos', niv:'bniv',
     cta:'bcta', nota:'bnota',
+    nombre:'Nox', precio:49, pago:'https://pay.sumup.com/r/s/Q5G5SK2B',   // ver `pago` en la de arriba
     /* sube: arranca en el juego pequeño (1017 px, 4,3 MB) y sube al grande (2034 px, 28 MB)
        en cuanto el pequeño está girando -- EN MONITOR. En móvil (desde el 22-10-2026) el
        pequeño ya llena la pantalla y las grandes se piden sólo al ampliar: ver `bastaPeq`
