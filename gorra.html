@@ -324,7 +324,11 @@
      hero. Es `position:fixed`, así que sin esto se queda flotando encima de la gorra e incluso
      al final de la página, invitando a bajar a donde ya no hay nada. Se apaga en cuanto se
      empieza a bajar. La clase la pone `onScroll`, que ya existe para disolver el hero. */
-  body.go.bajado .cue{opacity:0;animation:none;transition:opacity .45s ease}
+  body.go.bajado .cue{opacity:0;animation:none;transition:opacity .45s ease;pointer-events:none}
+  /* En táctil no hay ratón: el aviso dice «desliza · la gorra» y lleva a la ficha (7-12-2026,
+     auditoría). El de ratón sólo se ve donde hay ratón. */
+  .cue-dedo{display:none;color:inherit;text-decoration:none}
+  @media (hover:none){ .cue-raton{display:none} .cue-dedo{display:inline} }
   @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
 
   .loader{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;
@@ -781,7 +785,7 @@
   .gzoom button:hover{color:var(--goldh);border-color:#38322a}
   .gzoom button:disabled{opacity:.28;cursor:default}
   .gzoom button:focus-visible{outline:1px solid #4a4237;outline-offset:2px}
-  .gzoom span{font-size:9px;letter-spacing:.2em;color:#54514a;min-width:22px;text-align:center}
+  .gzoom span{font-size:9px;letter-spacing:.2em;color:#8b877f;min-width:22px;text-align:center}
   /* AMPLIADA, EL VERTICAL ES DE LA GORRA -- y conviene dejar escrito el vaivén de esta línea,
      porque ha ido y ha vuelto y no por capricho.
      De lejos manda el `pan-y` de `.gstage`: el horizontal es nuestro (girar) y el vertical se lo
@@ -799,7 +803,7 @@
      girando; el vertical se añade, no sustituye. */
   .gstage.zoom{touch-action:none}
 
-  .ghint2{color:#3b3933}
+  .ghint2{color:#8b877f}
   @media (max-width:640px){ .ghint2{display:none} }
 
   /* EL MANDO DE LA LUPA SE QUEDA TAMBIEN EN TACTIL -- y queda escrito por que, porque esta linea
@@ -826,7 +830,7 @@
   }
 
   .ghint{margin:14px 0 0;text-align:center;pointer-events:none;
-    font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#54514a;
+    font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#8b877f;
     opacity:0;transition:opacity .5s ease}
   /* El aviso sólo cuando es verdad: invitar a arrastrar algo que aún no responde es peor que
      no invitar a nada. */
@@ -890,7 +894,7 @@
   /* El numero de edicion va DEBAJO del filete y en gris, no en metal: es un dato, no un
      titulo. Puesto arriba con la cejilla competian dos lineas espaciadas por el mismo sitio. */
   .gedic{margin-top:clamp(12px,1.8vh,18px);font-size:10px;letter-spacing:.36em;
-    text-indent:.36em;text-transform:uppercase;color:#787164}
+    text-indent:.36em;text-transform:uppercase;color:#8b877f}
   section.gorra h2{font-family:'Cormorant Garamond',serif;font-weight:400;
     font-size:clamp(28px,4.2vw,50px);line-height:1.06;margin-bottom:16px}
   section.gorra h2 em{font-style:normal;color:var(--goldh)}
@@ -901,13 +905,13 @@
     display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
   .gspecs li{padding:12px 0;border-top:1px solid #14130f}
   .gspecs b{display:block;font-weight:400;font-size:10px;letter-spacing:.3em;
-    text-transform:uppercase;color:#787164;margin-bottom:5px}
+    text-transform:uppercase;color:#8b877f;margin-bottom:5px}
   .gspecs span{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--ink)}
 
   .gprecio{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--ink);
     margin-bottom:22px}
   .gprecio small{font-family:'Manrope',sans-serif;font-size:11px;letter-spacing:.24em;
-    text-transform:uppercase;color:#787164;margin-left:10px}
+    text-transform:uppercase;color:#8b877f;margin-left:10px}
 
   /* El botón es la única superficie que se llena de color en toda la página: aquí sí debe
      pesar, porque es lo único que se puede hacer. */
@@ -916,7 +920,11 @@
     text-transform:uppercase;background:transparent;
     transition:background .45s ease,color .45s ease}
   .gcta:hover,.gcta:focus-visible{background:var(--gold);color:#0a0906}
-  .gnota{margin-top:16px;font-size:11px;letter-spacing:.06em;color:#57544d}
+  .gnota{margin-top:16px;font-size:11px;letter-spacing:.06em;color:#968f82}
+  /* Línea de origen (7-12-2026): la objeción nº 1 de una marca sin reseñas es «¿quién es RASH?». */
+  .gorigen{margin:12px 0 0;font-size:.84em;line-height:1.65;color:#8b877f}
+  .gorigen a{color:#f2ece1;text-decoration:none;border-bottom:1px solid rgba(201,191,174,.45);transition:color .3s}
+  .gorigen a:hover{color:var(--goldh)}
 
   /* --- el panel del pedido (desde el 6-12-2026) ---------------------------------------
      Se abre al pulsar "Hacer pedido" (ver `abrePedido` en el guion del visor). En el móvil
@@ -936,11 +944,11 @@
   .pedido-x{position:absolute;top:8px;right:10px;background:none;border:0;color:#787164;
     font-size:28px;line-height:1;padding:6px 10px;cursor:pointer}
   .pedido-x:hover{color:var(--goldh)}
-  .pedido-marca{font-size:10px;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:#787164}
+  .pedido-marca{font-size:10px;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:#8b877f}
   .pedido-tit{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:28px;margin:10px 0 2px;color:var(--ink)}
-  .pedido-que{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#787164;margin-bottom:24px}
+  .pedido-que{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8b877f;margin-bottom:24px}
   .pedido-caja label{display:block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;
-    color:#787164;margin-bottom:16px}
+    color:#8b877f;margin-bottom:16px}
   /* 16 px en los campos: por debajo, iOS hace zoom al tocar y descoloca el panel. */
   .pedido-caja input:not([type=hidden]):not(.pedido-bot){display:block;width:100%;margin-top:6px;
     padding:10px 0;background:transparent;border:0;border-bottom:1px solid #2a2721;border-radius:0;
@@ -954,7 +962,7 @@
   .pedido-bot{display:none}                      /* cebo para robots (Web3Forms): nadie lo ve */
   .pedido-ir{width:100%;margin-top:6px;font-family:inherit;cursor:pointer}
   .pedido-ir[disabled]{opacity:.5;cursor:default}
-  .pedido-pie{margin-top:14px;font-size:11px;letter-spacing:.04em;color:#57544d;line-height:1.6}
+  .pedido-pie{margin-top:14px;font-size:11px;letter-spacing:.04em;color:#8b877f;line-height:1.6}
   .pedido-pie a{color:#8b877f;text-decoration:none;border-bottom:1px solid #2a2721}
   .pedido-err{margin-top:14px;font-size:12px;color:#c9bfae;line-height:1.6}
   .pedido-err a{color:var(--goldh)}
@@ -1083,7 +1091,7 @@
     </div>
   </nav>
 
-  <div class="cue">mueve el ratón · scroll</div>
+  <div class="cue"><span class="cue-raton">mueve el ratón · scroll</span><a class="cue-dedo" href="#gorra">desliza · la gorra</a></div>
 
   <section class="hero-space" style="height:100vh;background:transparent;position:relative;z-index:8"></section>
 
@@ -1190,6 +1198,9 @@
       <p>Seis paneles de sarga de lana, costura de aguja doble y la cabeza facetada bordada
          en hilo plata. Visera plana con seis pespuntes y cierre trasero snapback.
          Gírala con el dedo.</p>
+      <p class="gorigen">Firma de la yeguada RASH Sport Horses — Países Bajos ·
+         Irlanda · Barcelona. La cabeza facetada es la marca de la casa; esta gorra es la primera
+         pieza que la lleva.</p>
 
       <ul class="gspecs">
         <li><b>Corte</b><span>Seis paneles</span></li>
@@ -1302,6 +1313,8 @@
            lana de la primera). Si algun dia cambia la gorra, re-mirar esto, no heredarlo. -->
       <p>Cabeza facetada bordada en hilo plata sobre paño negro. Visera curva, perfil bajo
          y cierre trasero. Otro corte, la misma marca. Gírala con el dedo.</p>
+      <p class="gorigen">Firma de la yeguada RASH Sport Horses — Países Bajos ·
+         Irlanda · Barcelona.</p>
 
       <ul class="gspecs">
         <li><b>Corte</b><span>Seis paneles</span></li>
@@ -1381,11 +1394,11 @@
       <a class="fwa" target="_blank" rel="noopener"
          href="https://www.instagram.com/rash_sport_horses/">Instagram · @rash_sport_horses</a>
     </div>
-    <nav class="flegal" aria-label="Información legal">
+    <div class="flegal" role="navigation" aria-label="Información legal">
       <a href="/condiciones.html">Condiciones de compra</a>
       <a href="/privacidad.html">Privacidad</a>
       <a href="/aviso-legal.html">Aviso legal</a>
-    </nav>
+    </div>
     <div class="fcopy">© 2026 RASH Group · Todos los derechos reservados</div>
   </footer>
 
