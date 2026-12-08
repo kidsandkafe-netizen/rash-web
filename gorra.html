@@ -80,9 +80,16 @@
 <link rel="apple-touch-icon" sizes="180x180" href="img/favicon-180.png" />
 <meta name="theme-color" content="#020203" />
 
+<!-- 8-12-2026 · VELOCIDAD. La foto de la cabeza RASH se pide la PRIMERA: es lo primero que se ve.
+     Solo cambia CUANDO llega; como sale (suave, desde el fondo) no se toca. -->
+<link rel="preload" as="image" href="img/cabeza-rash.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- 8-12-2026 · VELOCIDAD. Las letras ya no frenan la pagina: se piden sin bloquear (llegan como
+     "print" y al cargar pasan a "all"). En la portada el cambio de letra no se ve: el menu sale a
+     los 2,6 s, el aviso a los 3 s y RASH es una imagen; para entonces las letras ya estan. -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
 <style>
     /* EL ACENTO YA NO ES ORO, ES PLATINO. El logo y el bordado de la gorra son PLATA: un
      dorado al lado obliga al ojo a mirar dos metales a la vez y ninguno gana. Con un solo
@@ -261,6 +268,10 @@
   @keyframes wmglow{
     0%,100%{filter:drop-shadow(0 4px 14px rgba(0,0,0,.45)) drop-shadow(0 0 10px rgba(230,196,119,.18));}
     50%    {filter:drop-shadow(0 5px 15px rgba(0,0,0,.45)) drop-shadow(0 0 20px rgba(245,238,226,.42));}}
+  /* 8-12-2026 · VELOCIDAD. Con RASH ya desvanecido por el scroll (opacidad 0), su brillo se PARA
+     donde iba y al volver arriba sigue desde ahi. Solo el brillo de RASH: la respiracion del
+     fondo y el aura siguen igual. */
+  body.rashFuera .heroTitle .wm{animation-play-state:paused}
   .heroSub{position:fixed;left:0;right:0;bottom:9.4vh;z-index:12;text-align:center;
     font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:var(--soft);
     opacity:0;transition:opacity 1.4s ease 2.3s}
@@ -1057,10 +1068,12 @@
        primeros milisegundos, así que lo que se le pide no es resolución sino que llegue ya y no
        falle en ningún navegador. El juego bueno -- 1260 y WebP donde toque -- lo elige
        el guion en cuanto mide la pantalla, y repinta este mismo hueco.
-       ⚠️ El `?v=2` tiene que ser EL MISMO que lleva el src del <img id="gspin"> de abajo:
+       ⚠️ El `?v=12` tiene que ser EL MISMO que lleva el src del <img id="gspin"> de abajo, y
+       el `VER` de la gorra 1 (desde el 8-12-2026): donde el guion se queda con el juego pequeño,
+       esta foto ya es su cuadro 17 y no se baja dos veces (con `?v=2` se bajaba dos veces). Antes de eso:
        sin él la precarga pedía `17.jpg` y el <img> pedía `17.jpg?v=2` = la misma foto dos
        veces y un aviso en consola de "precarga sin usar" (visto el 22-10-2026). -->
-  <link rel="preload" as="image" href="spin360s/17.jpg?v=2" fetchpriority="high">
+  <link rel="preload" as="image" href="spin360s/17.jpg?v=12" fetchpriority="high">
 </head>
 <body>
   <div class="bg"></div>
@@ -1167,7 +1180,7 @@
                iPhone. Medido: en un arrastre rapido la mitad de los cambios de `src` caen en la
                capa que esta a la vista, asi que el hueco se ve. Quitar el permiso no cuesta
                velocidad (medido: igual o algo mejor) ni toca ninguna imagen. -->
-          <img id="gspin" src="spin360s/17.jpg?v=2" draggable="false" alt=""
+          <img id="gspin" src="spin360s/17.jpg?v=12" draggable="false" alt=""
                decoding="sync" fetchpriority="high">
           <!-- Decorativa: la lee el guion, nunca un lector de pantalla. La descripción del
                producto vive en el `aria-label` del escenario, y repetirla aquí la diría dos
@@ -1436,6 +1449,7 @@
   var stText=stSec?stSec.querySelector('.stallion-text'):null;
   var stTouch = (window.matchMedia && matchMedia('(hover:none),(pointer:coarse)').matches);  // en tactil, sin parallax
   var mx=0,my=0, tmx=0,tmy=0, t0=null, INTRO=2600, sp=0, spT=0, spH=0;
+  var dormida=false;   // 8-12-2026: portada fuera de la vista -> no se le escribe (ver frame)
 
   /* --- NO MEDIR LO QUE NO SE VE -------------------------------------------------------------
      `frame` corre en TODOS los fotogramas mientras la pagina este abierta, y dentro pedia
@@ -1491,12 +1505,24 @@
     /* Apagar el aviso de scroll en cuanto se ha movido de verdad. 40 px y no 1 px: el rebote
        elástico del móvil y el ancla `#gorra` mueven la página sola, y no hay que castigar eso. */
     document.body.classList.toggle('bajado', y > 40);
+    document.body.classList.toggle('rashFuera', spT >= 1);   // RASH a opacidad 0: brillo parado (ver CSS)
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
   function frame(ts){
     if(t0===null) t0=ts;
+    /* 8-12-2026 · VELOCIDAD. Primero se MIDE y despues se escribe. Antes la gorra 2 se medía
+       despues de mover la 1, y el navegador tenia que recolocar la pagina otra vez en el mismo
+       fotograma. Ahora se miden las dos aqui, antes de tocar nada. */
+    var vhf = innerHeight || 1;
+    var medidas = gorras.map(function(G){ return visible(G.vis) ? G.vis.getBoundingClientRect() : null; });
+    /* Con la portada ya fuera de la vista (cabeza, RASH y cono a opacidad 0) no se les escribe:
+       no se ven. El fotograma en que salen SI se escribe, para dejarlos en 0 exacto, y al volver
+       arriba se escribe con los valores de ese momento: se ve exactamente igual. El fondo
+       (facetas y bruma) sigue moviendose siempre: asoma por el borde de las secciones. */
+    var fuera = spH >= 1, escribe = !fuera || !dormida;
+    dormida = fuera;
     var p=Math.min((ts-t0)/INTRO,1), e=ease(p);
     var t=(ts-t0)/1000;
     var scale = 0.72 + 0.28*e;                   // entra "de lejos"
@@ -1510,10 +1536,12 @@
     // la opacidad se materializa CON la luz (invisible al principio, no silueta oscura)
     var op = Math.min((ts-t0)/3600, 1);
     var eo = Math.pow(op, 2.3);                  // ease-in: nace de la nada pero empieza antes, sube despacito
-    hero.style.opacity = eo*(1-spH);
-    hero.style.transform =
-      'translateY('+(floatY+lift).toFixed(1)+'px) scale('+scale.toFixed(3)+') '+
-      'rotateY('+ry.toFixed(2)+'deg) rotateX('+rx.toFixed(2)+'deg)';
+    if(escribe){
+      hero.style.opacity = eo*(1-spH);
+      hero.style.transform =
+        'translateY('+(floatY+lift).toFixed(1)+'px) scale('+scale.toFixed(3)+') '+
+        'rotateY('+ry.toFixed(2)+'deg) rotateX('+rx.toFixed(2)+'deg)';
+    }
     // PARALLAX: fondo picado deriva al lado contrario = profundidad real
     if(facets){
       var fx = -mx*15, fy = -my*11 + Math.sin(t*0.4)*3;
@@ -1524,14 +1552,14 @@
       haze.style.transform = 'translate('+(-mx*7).toFixed(1)+'px,'+(-my*5).toFixed(1)+'px)';
     }
     // el wordmark RASH tambien se desvanece y sube (gate: al volver arriba, manda el CSS)
-    if(title){
+    if(title && escribe){
       if(sp>0){ title.style.transition='none';
         title.style.opacity=(1-spT).toFixed(3);
-        title.style.transform='translateY('+(-sp*innerHeight).toFixed(1)+'px)';
+        title.style.transform='translateY('+(-sp*vhf).toFixed(1)+'px)';
       } else { title.style.transition=''; title.style.opacity=''; title.style.transform=''; }
     }
     // el cono de luz de estudio se apaga con el scroll
-    if(shaft){
+    if(shaft && escribe){
       if(spT>0){ shaft.style.transition='none'; shaft.style.opacity=(1-spT).toFixed(3); }
       else { shaft.style.transition=''; shaft.style.opacity=''; }
     }
@@ -1574,14 +1602,15 @@
          (`.gvis`) un `filter` crea contexto de apilado y el `screen` dejaria de alcanzar la
          pagina: reaparecerian los 1260x630 de negro del recorte como un rectangulo. En el
          mismo elemento se aplica antes de mezclar, y no rompe nada. */
-    gorras.forEach(function(G){
+    gorras.forEach(function(G, k){
       var gVis=G.vis, gFilm=G.film, gStage=G.stage;
-      if(!visible(gVis)) return;                  // fuera de pantalla no se mide ni se escribe
+      var rgv=medidas[k];                         // medida arriba, antes de escribir nada
+      if(!rgv) return;                            // fuera de pantalla no se mide ni se escribe
       /* El recorrido se mide sobre LA GORRA, no sobre la seccion. En vertical la seccion mide
          1120 px contra 717 de pantalla: su centro llega tardisimo, y la gorra se quedaba en
          pantalla desenfocada media pagina. Con el rectangulo del propio producto la cuenta
          vale igual en horizontal y en vertical. */
-      var rgv=gVis.getBoundingClientRect(), vhg=innerHeight||1;
+      var vhg=vhf;
       var cgv=rgv.top + rgv.height*0.50;
       var pgv=(vhg*1.08 - cgv)/(vhg*0.42);
       pgv = pgv<0?0:(pgv>1?1:pgv);
@@ -1629,7 +1658,17 @@
     if(loader) loader.classList.add('hide');
     requestAnimationFrame(frame);
   }
-  start();
+  /* 8-12-2026 · La entrada ESPERA a la foto de la cabeza. Con mala cobertura la foto llegaba
+     con la salida ya empezada (medido en 4G lenta: a un 16 % de opacidad) y la cabeza no salia
+     desde el fondo. Solo cambia CUANDO empieza, no COMO: todo cuelga de `body.go` y de `t0`
+     (primer fotograma tras start()), asi que la coreografia entera se mueve junta. Con la foto
+     ya aqui (wifi, segunda visita) arranca al momento, como antes. Mientras espera se ve el
+     negro del loader. Si la foto no llega en 3,5 s (o falla), arranca igual, como antes. */
+  var fotoCabeza = new Image(), arrancada = false;
+  function arranca(){ if(!arrancada){ arrancada = true; start(); } }
+  fotoCabeza.onload = fotoCabeza.onerror = arranca;
+  fotoCabeza.src = 'img/cabeza-rash.webp';      // la misma URL que la precarga: no se baja dos veces
+  if (fotoCabeza.complete) arranca(); else setTimeout(arranca, 3500);
 })();
 </script>
 <script>
@@ -1775,7 +1814,10 @@
      solo numero para las dos: rehacer los cuadros de la gorra 2 obligaba a subirlo, y al
      subirlo se le caia tambien la cache de la gorra 1, que esta aprobada y no se toca.  Ahora
      cada una trae el suyo y se rehace una sin tocar la otra. */
-  var JUEGO = cfg.grande, EXT = '.jpg', VER = cfg.ver || '?v=12', fmtListo = false, enEspera = null,
+  /* 8-12-2026: con `sube` se arranca YA en el pequeño. Antes se arrancaba en el grande y
+     eligeJuego() lo cambiaba un instante despues: el primer pinta() pedia la foto de frente
+     grande, con prioridad alta y a la vez que la cabeza RASH, para tirarla enseguida. */
+  var JUEGO = cfg.sube ? cfg.peq : cfg.grande, EXT = '.jpg', VER = cfg.ver || '?v=12', fmtListo = false, enEspera = null,
       bastaPeq = false;   // true = el juego pequeño ya llena esta pantalla a 1x (ver eligeJuego)
   function eligeJuego(){
     var pide = (stage.clientWidth || window.innerWidth) * (window.devicePixelRatio || 1);
@@ -1873,13 +1915,21 @@
       fotos.push(im);
     }
   }
+  /* 8-12-2026 · VELOCIDAD. Ademas de estar cerca, se espera a que la entrada haya terminado de
+     cargar (evento `load`): las 72 ya no le quitan ancho de banda a la cabeza RASH mientras
+     sale. Si `load` se retrasa, a los 4 s se piden igual. `descarga()` solo corre una vez. */
+  function trasEntrada(fn){
+    if (document.readyState === 'complete'){ fn(); return; }
+    window.addEventListener('load', fn);
+    setTimeout(fn, 4000);
+  }
   if ('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(en){
-      if (en[0].isIntersecting){ descarga(); io.disconnect(); }
+      if (en[0].isIntersecting){ trasEntrada(descarga); io.disconnect(); }
     }, {rootMargin:'150% 0px'});
     io.observe(stage);
   } else {
-    descarga();                                  // sin observador, a lo bruto
+    trasEntrada(descarga);                       // sin observador, a lo bruto
   }
   /* --- cuándo se ENSEÑA y cuándo se puede GIRAR ---------------------------------------------
      Son dos cosas distintas, y antes eran una sola: el visor no se encendía hasta tener las 72
@@ -2479,6 +2529,9 @@
        `precio` (que sólo se enseña en el panel del pedido y en el asunto del email). */
     nombre:'Ónix', precio:65, pago:'https://pay.sumup.com/r/s/QLJDP75F',
     grande:'spin360', peq:'spin360s', ancho:1260, frente:17, foco:0.49
+    /* SIN `sube`, a proposito (8-12-2026, decidido por ella). Se probo: giraba a los 4 s en vez
+       de a los 10, pero con las 72 pequeñas (630 px) el bordado se ve BLANDO en el movil hasta
+       que llegan las grandes (~17 s en 4G). Aqui manda el bordado: sale nitido enseguida. */
   });
   montaVisor({
     stage:'bstage', img:'bspin', img2:'bspin2', barra:'bcarga', dial:'bdial',
@@ -2489,7 +2542,7 @@
        en cuanto el pequeño está girando -- EN MONITOR. En móvil (desde el 22-10-2026) el
        pequeño ya llena la pantalla y las grandes se piden sólo al ampliar: ver `bastaPeq`
        en eligeJuego(). Así nadie espera 28 MB para mover la gorra y la calidad al ampliar
-       es la misma.  La gorra 1 no lleva esta clave y no cambia en nada. */
+       es la misma.  La gorra 1 no lleva esta clave (8-12-2026: se probo y se quito, ver arriba). */
     ver:'?v=64', grande:'spin360-visera', peq:'spin360-visera-s', ancho:2034, frente:8, foco:0.369,
     sube:true,
     /* evita: cuadros donde no se puede quedar parada, por el bordado roto de la copa.
