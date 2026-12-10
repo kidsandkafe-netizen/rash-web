@@ -6,6 +6,9 @@
 <title>RASH Ferro · Ónix y Nox · gorras de edición</title>
 <meta name="description" content="Gorras RASH Ferro hechas por encargo: seis paneles, cabeza de caballo bordada en hilo plata, visera plana o curva. Edición 2026. Desde 49 €." />
 <link rel="canonical" href="https://rashferro.com/gorra.html" />
+<link rel="alternate" hreflang="es" href="https://rashferro.com/gorra.html" />
+<link rel="alternate" hreflang="en" href="https://rashferro.com/gorra-en.html" />
+<link rel="alternate" hreflang="x-default" href="https://rashferro.com/gorra.html" />
 
 <!-- FICHA AL COMPARTIR EL ENLACE (WhatsApp, Instagram, Telegram, Facebook, Google).
      Sin esto, al mandar el enlace sale la direccion pelada y nada mas.
@@ -22,6 +25,7 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Gorra RASH negra con la cabeza de caballo bordada en hilo plata" />
 <meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_GB" />
 <meta name="twitter:card" content="summary_large_image" />
 
 <!-- FICHA DE PRODUCTO PARA GOOGLE (JSON-LD). Es lo que permite que en el buscador salga el
@@ -1081,6 +1085,17 @@
     -webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 52%,#000 68%,transparent 100%);
     mask-image:radial-gradient(ellipse 62% 62% at 50% 52%,#000 68%,transparent 100%)}
   .nos figcaption{margin-top:6px;font-size:10px;letter-spacing:.36em;text-indent:.36em;text-transform:uppercase;color:#8b877f}
+  /* IDIOMA. "ES · EN" en el menu de arriba (escritorio) y "Español · English" en el pie.
+     En el movil el menu de arriba no lleva nada, a proposito (ver MOVIL mas arriba): alli el
+     cambio de idioma esta solo en el pie. El idioma en el que estas va en oro y sin enlace. */
+  nav .links .lang{display:inline-flex;align-items:center;gap:9px;margin-left:10px}
+  nav .links .lang i{font-style:normal;opacity:.45}
+  nav .links .lang b{font-weight:inherit;color:var(--goldh)}
+  footer .flang{display:flex;justify-content:center;gap:22px;margin:0 0 14px;
+    font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+  footer .flang a{color:rgba(139,135,127,.9);text-decoration:none;transition:color .3s}
+  footer .flang a:hover{color:var(--goldh)}
+  footer .flang b{font-weight:inherit;color:var(--goldh)}
 </style>
   <!-- La foto de frente, y a propósito la PEQUEÑA y en JPEG: es la que enseña la gorra en los
        primeros milisegundos, así que lo que se le pide no es resolución sino que llegue ya y no
@@ -1118,7 +1133,7 @@
 
   <nav>
     <div class="links">
-      <a href="#top">RASH</a><a href="#gorra">LA GORRA</a><a href="#contacto">CONTACTO</a>
+      <a href="#top">RASH</a><a href="#gorra">LA GORRA</a><a href="#contacto">CONTACTO</a><span class="lang"><b aria-current="page">ES</b><i>·</i><a href="gorra-en.html" hreflang="en" lang="en">EN</a></span>
     </div>
   </nav>
 
@@ -1450,6 +1465,7 @@
       <a href="/privacidad.html">Privacidad</a>
       <a href="/aviso-legal.html">Aviso legal</a>
     </div>
+    <div class="flang" role="navigation" aria-label="Idioma"><b aria-current="page">Español</b><a href="gorra-en.html" hreflang="en" lang="en">English</a></div>
     <div class="fcopy">© 2026 RASH Group · Todos los derechos reservados</div>
   </footer>
 

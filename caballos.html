@@ -4,6 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>RASH · Sport Horses</title>
+<link rel="alternate" hreflang="es" href="https://rashferro.com/caballos.html" />
+<link rel="alternate" hreflang="en" href="https://rashferro.com/caballos-en.html" />
+<link rel="alternate" hreflang="x-default" href="https://rashferro.com/caballos.html" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
@@ -342,6 +345,20 @@
   .plink{margin-top:18px;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
   .plink a{color:#c69e4a;text-decoration:none;border-bottom:1px solid rgba(198,158,74,.4);transition:color .3s}
   .plink a:hover{color:#e6c477}
+  /* IDIOMA. "ES · EN" en el menu de arriba (escritorio) y "Español · English" en el pie.
+     En el movil el menu de arriba no lleva nada, a proposito (ver MOVIL mas arriba): alli el
+     cambio de idioma esta solo en el pie. El idioma en el que estas va en oro y sin enlace. */
+  nav .links .lang{display:inline-flex;align-items:center;gap:9px;margin-left:10px}
+  nav .links .lang i{font-style:normal;opacity:.45}
+  nav .links .lang b{font-weight:inherit;color:var(--goldh)}
+  footer .flang{display:flex;justify-content:center;gap:22px;margin:0 0 14px;
+    font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+  footer .flang a{color:rgba(139,135,127,.9);text-decoration:none;transition:color .3s}
+  footer .flang a:hover{color:var(--goldh)}
+  footer .flang b{font-weight:inherit;color:var(--goldh)}
+  /* En tablet y movil en horizontal (hasta 900 px) el menu de esta pagina no cabe entero con
+     "ES · EN" al final: ahi el idioma se cambia solo desde el pie, como en el movil. */
+  @media (max-width:900px){nav .links .lang{display:none}}
 </style>
 </head>
 <body>
@@ -371,7 +388,7 @@
     <div class="links">
       <a href="#cria">CRÍA</a><a href="#analisis">ANÁLISIS</a>
       <a href="#competicion">COMPETICIÓN</a><a href="#atelier">ATELIER</a>
-      <a href="#joyeria">JOYERÍA</a><a href="gorra.html">LA GORRA</a><a href="#contacto">CONTACTO</a>
+      <a href="#joyeria">JOYERÍA</a><a href="gorra.html">LA GORRA</a><a href="#contacto">CONTACTO</a><span class="lang"><b aria-current="page">ES</b><i>·</i><a href="caballos-en.html" hreflang="en" lang="en">EN</a></span>
     </div>
   </nav>
 
@@ -440,6 +457,7 @@
       <a class="fwa" target="_blank" rel="noopener"
          href="https://www.instagram.com/rash_sport_horses/">Instagram · @rash_sport_horses</a>
     </div>
+    <div class="flang" role="navigation" aria-label="Idioma"><b aria-current="page">Español</b><a href="caballos-en.html" hreflang="en" lang="en">English</a></div>
     <div class="fcopy">© 2026 RASH Group · Todos los derechos reservados</div>
   </footer>
 

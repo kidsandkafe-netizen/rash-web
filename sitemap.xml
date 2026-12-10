@@ -2,30 +2,57 @@
 <!-- Mapa del sitio para Google. index.html no va porque es una puerta (noindex) que salta a
      gorra.html. Si se cambia gorra.html, actualizar lastmod (fecha del dia, AAAA-MM-DD) para que
      Google vuelva a pasar antes. Las tres paginas legales (desde el 6-12-2026) van tambien:
-     Google las busca para fiarse de una tienda. -->
+     Google las busca para fiarse de una tienda. Desde el 10-12-2026 cada pagina tiene su
+     version en ingles (-en.html), justo debajo; las dos se enlazan entre si (hreflang) dentro
+     de cada pagina. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://rashferro.com/gorra.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <image:image>
       <image:loc>https://rashferro.com/img/og-gorra.jpg</image:loc>
       <image:title>Gorra RASH Ferro · cabeza de caballo bordada en hilo plata</image:title>
     </image:image>
   </url>
   <url>
+    <loc>https://rashferro.com/gorra-en.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image>
+      <image:loc>https://rashferro.com/img/og-gorra.jpg</image:loc>
+      <image:title>RASH Ferro cap · horse head embroidered in silver thread</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://rashferro.com/caballos.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://rashferro.com/caballos-en.html</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://rashferro.com/condiciones.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://rashferro.com/condiciones-en.html</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://rashferro.com/privacidad.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://rashferro.com/privacidad-en.html</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://rashferro.com/aviso-legal.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://rashferro.com/aviso-legal-en.html</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
 </urlset>
