@@ -4,7 +4,8 @@
      Google vuelva a pasar antes. Las tres paginas legales (desde el 6-12-2026) van tambien:
      Google las busca para fiarse de una tienda. Desde el 10-12-2026 cada pagina tiene su
      version en ingles (-en.html), justo debajo; las dos se enlazan entre si (hreflang) dentro
-     de cada pagina. -->
+     de cada pagina. Desde el 10-12-2026 «Sobre nosotros» tiene su propia pagina
+     (nosotros.html / nosotros-en.html). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
@@ -22,6 +23,14 @@
       <image:loc>https://rashferro.com/img/og-gorra.jpg</image:loc>
       <image:title>RASH Ferro cap · horse head embroidered in silver thread</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://rashferro.com/nosotros.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://rashferro.com/nosotros-en.html</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://rashferro.com/caballos.html</loc>

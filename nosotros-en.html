@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- SOBRE NOSOTROS (10-12-2026). Antes era una seccion al final de gorra.html, encima del pie.
+     Ella no queria todo en una sola pagina: ahora es esta pagina aparte, y se entra pinchando
+     «SOBRE NOSOTROS» en el menu de arriba (ordenador) o en el pie de gorra.html (movil y ordenador).
+     Todo el texto sale de lo que la web ya decia (caballos.html y la firma de gorra.html): nada
+     inventado. La foto es Umbrillio, la misma de caballos.html, en WebP de 1000 px
+     (umbrillio-nosotros.webp). nosotros.html y nosotros-en.html dicen lo mismo: si cambia una,
+     cambiar las dos. -->
+<title>About us · RASH Ferro</title>
+<meta name="description" content="RASH Sport Horses breeds show jumpers. They are born in the Netherlands, schooled in Ireland, and the house is in Barcelona." />
+<link rel="canonical" href="https://rashferro.com/nosotros-en.html" />
+<link rel="alternate" hreflang="es" href="https://rashferro.com/nosotros.html" />
+<link rel="alternate" hreflang="en" href="https://rashferro.com/nosotros-en.html" />
+<link rel="alternate" hreflang="x-default" href="https://rashferro.com/nosotros.html" />
+
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="/img/favicon-512.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/img/favicon-180.png" />
+<meta name="theme-color" content="#020203" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{--gold:#c9bfae;--goldh:#f2ece1;--soft:#968f82;--bg0:#020203}
+  html,body{margin:0;background:var(--bg0)}
+  body{color:var(--soft);font:300 15px/1.75 'Manrope',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:760px;margin:0 auto;padding:56px 7vw 44px;text-align:center}
+  .marca{font-size:11px;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:#8b877f;
+    margin-bottom:clamp(44px,8vh,90px)}
+  .marca a{color:inherit;text-decoration:none;transition:color .3s}
+  .marca a:hover{color:var(--goldh)}
+  /* Lo de abajo es lo mismo que tenia la seccion en gorra.html (cejilla, foto fundida, titulo en oro). */
+  .grel{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,20px)}
+  .grel i{display:block;height:1px;width:clamp(22px,5vw,58px);background:linear-gradient(90deg,transparent,#3d372e)}
+  .grel i:last-child{background:linear-gradient(90deg,#3d372e,transparent)}
+  .grel span{font-size:10px;letter-spacing:.52em;text-indent:.52em;text-transform:uppercase;color:var(--gold)}
+  figure{margin:clamp(26px,4vh,40px) auto clamp(8px,1vh,12px);max-width:400px}
+  figure img{display:block;width:100%;height:auto;
+    -webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 52%,#000 68%,transparent 100%);
+    mask-image:radial-gradient(ellipse 62% 62% at 50% 52%,#000 68%,transparent 100%)}
+  figcaption{margin-top:6px;font-size:10px;letter-spacing:.36em;text-indent:.36em;text-transform:uppercase;color:#8b877f}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(32px,5.4vw,60px);
+    line-height:1.08;max-width:15ch;margin:clamp(18px,2.6vh,28px) auto 0;color:var(--goldh);
+    background-image:linear-gradient(180deg,#ffffff 0%,#f6f1e8 28%,#cfc5b2 62%,#8a8172 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .nrule{height:1px;width:min(230px,42vw);margin:clamp(22px,3vh,32px) auto;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  p{max-width:38ch;margin:0 auto 16px;line-height:1.95;font-size:clamp(14px,1.6vw,17px)}
+  .nlink{display:inline-block;margin-top:16px;text-decoration:none;font-size:12px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--goldh);border-bottom:1px solid rgba(190,178,158,.35);padding-bottom:5px}
+  .pie{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:clamp(60px,11vh,110px);
+    padding-top:22px;border-top:1px solid #15140f;font-size:12px}
+  .pie a{color:#8b877f;text-decoration:none;transition:color .3s}
+  .pie a:hover{color:var(--goldh)}
+</style>
+</head>
+<body>
+<main>
+  <div class="marca"><a href="/gorra-en.html">RASH Ferro</a></div>
+  <div class="grel"><i></i><span>About us</span><i></i></div>
+  <figure>
+    <img src="/umbrillio-nosotros.webp" width="1000" height="1207" alt="Umbrillio, a RASH Sport Horses show jumper" decoding="async">
+    <figcaption>Umbrillio · Ireland</figcaption>
+  </figure>
+  <h1>One horse, three countries, one brand.</h1>
+  <div class="nrule" aria-hidden="true"></div>
+  <p>RASH Sport Horses breeds show jumpers. They are born in the Netherlands, schooled in Ireland,
+    and the house is in Barcelona.</p>
+  <p>The faceted head is our signature. These caps are the first piece to carry it.</p>
+  <a class="nlink" href="/caballos-en.html">Meet our horses →</a>
+  <nav class="pie" aria-label="More">
+    <a href="/gorra-en.html">The caps</a>
+    <a href="/condiciones-en.html">Terms of sale</a>
+    <a href="/privacidad-en.html">Privacy</a>
+    <a href="/aviso-legal-en.html">Legal notice</a>
+    <a href="/nosotros.html" hreflang="es" lang="es">Español</a>
+  </nav>
+</main>
+</body>
+</html>

@@ -1067,24 +1067,7 @@
   @media (prefers-reduced-motion:reduce){
     .gfilm,section.gorra .gtxt>*,section.gorra .gvis{transition:none}
   }
-  /* ==== NOSOTROS (8-12-2026): quien hay detras de la gorra, justo antes del pie.
-     Usa la cejilla .grel (hasta hoy sin uso). La foto de Umbrillio se funde con el negro
-     por una mascara radial: su fondo es un picadero oscurecido y asi no se le ve el borde. ==== */
-  .nos{position:relative;z-index:10;background:var(--bg0);text-align:center;padding:16vh 7vw 2vh}
-  .nos h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(32px,5.4vw,60px);
-    line-height:1.08;max-width:15ch;margin:clamp(18px,2.6vh,28px) auto 0;color:var(--goldh);
-    background-image:linear-gradient(180deg,#ffffff 0%,#f6f1e8 28%,#cfc5b2 62%,#8a8172 100%);
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  .nos .nrule{height:1px;width:min(230px,42vw);margin:clamp(22px,3vh,32px) auto;
-    background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-  .nos p{max-width:38ch;margin:0 auto 16px;color:var(--soft);line-height:1.95;font-size:clamp(14px,1.6vw,17px)}
-  .nos .nlink{display:inline-block;margin-top:16px;text-decoration:none;font-size:12px;letter-spacing:.24em;
-    text-transform:uppercase;color:var(--goldh);border-bottom:1px solid rgba(190,178,158,.35);padding-bottom:5px}
-  .nos figure{margin:clamp(26px,4vh,40px) auto clamp(8px,1vh,12px);max-width:400px}
-  .nos figure img{display:block;width:100%;height:auto;
-    -webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 52%,#000 68%,transparent 100%);
-    mask-image:radial-gradient(ellipse 62% 62% at 50% 52%,#000 68%,transparent 100%)}
-  .nos figcaption{margin-top:6px;font-size:10px;letter-spacing:.36em;text-indent:.36em;text-transform:uppercase;color:#8b877f}
+  /* «Sobre nosotros» (antes .nos) se fue a su propia pagina el 10-12-2026: nosotros.html. */
   /* IDIOMA. "ES · EN" en el menu de arriba (escritorio) y "Español · English" en el pie.
      En el movil el menu de arriba no lleva nada, a proposito (ver MOVIL mas arriba): alli el
      cambio de idioma esta solo en el pie. El idioma en el que estas va en oro y sin enlace. */
@@ -1133,7 +1116,7 @@
 
   <nav>
     <div class="links">
-      <a href="#top">RASH</a><a href="#gorra">LA GORRA</a><a href="#contacto">CONTACTO</a><span class="lang"><b aria-current="page">ES</b><i>·</i><a href="gorra-en.html" hreflang="en" lang="en">EN</a></span>
+      <a href="#top">RASH</a><a href="#gorra">LA GORRA</a><a href="/nosotros.html">SOBRE NOSOTROS</a><a href="#contacto">CONTACTO</a><span class="lang"><b aria-current="page">ES</b><i>·</i><a href="gorra-en.html" hreflang="en" lang="en">EN</a></span>
     </div>
   </nav>
 
@@ -1422,22 +1405,8 @@
   </div>
 
 
-  <!-- NOSOTROS (8-12-2026). Todo el texto sale de lo que la web ya dice (caballos.html y la
-       firma de esta página): nada inventado. La foto es Umbrillio, la misma de caballos.html,
-       pero en WebP de 1000 px (26 KB en vez de 1,6 MB): umbrillio-nosotros.webp. -->
-  <section class="nos" id="nosotros">
-    <div class="grel"><i></i><span>Sobre nosotros</span><i></i></div>
-    <figure>
-      <img src="umbrillio-nosotros.webp" width="1000" height="1207" alt="Umbrillio, caballo de salto de RASH Sport Horses" loading="lazy" decoding="async">
-      <figcaption>Umbrillio · Irlanda</figcaption>
-    </figure>
-    <h2>Un caballo, tres países, una marca.</h2>
-    <div class="nrule" aria-hidden="true"></div>
-    <p>RASH Sport Horses cría caballos de salto. Nacen en los Países Bajos, se forman en Irlanda
-       y la casa está en Barcelona.</p>
-    <p>La cabeza facetada es nuestra firma. Estas gorras son la primera pieza que la lleva.</p>
-    <a class="nlink" href="/caballos.html">Conoce nuestros caballos →</a>
-  </section>
+  <!-- «Sobre nosotros» ya no va aqui: desde el 10-12-2026 es su propia pagina, nosotros.html
+       (enlazada en el menu de arriba y en el pie). Ella no queria todo en una sola pagina. -->
 
   <!-- El menú de arriba tiene un enlace "CONTACTO" que apunta AQUÍ. Hasta ahora aterrizaba en
        una firma sin un solo dato: ni teléfono, ni correo, ni WhatsApp. En una página cuyo único
@@ -1460,7 +1429,8 @@
       <a class="fwa" target="_blank" rel="noopener"
          href="https://www.instagram.com/rash_ferro/">Instagram · @rash_ferro</a>
     </div>
-    <div class="flegal" role="navigation" aria-label="Información legal">
+    <div class="flegal" role="navigation" aria-label="Más información">
+      <a href="/nosotros.html">Sobre nosotros</a>
       <a href="/condiciones.html">Condiciones de compra</a>
       <a href="/privacidad.html">Privacidad</a>
       <a href="/aviso-legal.html">Aviso legal</a>
