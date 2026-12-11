@@ -218,6 +218,8 @@
   .cue{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:20;font-size:10px;
     letter-spacing:.42em;color:var(--soft);text-transform:uppercase;opacity:0;transition:opacity 1s ease 3.0s}
   body.go .cue{opacity:.5;animation:bob 2.8s ease-in-out infinite 3.2s}
+  /* movil y tablet (tactil, sin raton): el aviso «mueve el ratón · scroll» no se ensena (quedaba fijo encima del texto). Misma prueba que usa el script (stTouch). */
+  @media (hover:none),(pointer:coarse){.cue{display:none}}
   @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
 
   .loader{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;
