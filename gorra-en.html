@@ -967,6 +967,10 @@
     transition:background .45s ease,color .45s ease}
   .gcta:hover,.gcta:focus-visible{background:var(--gold);color:#0a0906}
   .gnota{margin-top:16px;font-size:11px;letter-spacing:.06em;color:#968f82}
+  /* El final de la nota («14 días para devolverla») es un enlace al apartado de devoluciones
+     (12-12-2026, lo pidió ella): mismo gris y una raya fina debajo, para que se vea que se pulsa. */
+  .gnota a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(150,143,130,.45);transition:color .3s}
+  .gnota a:hover,.gnota a:focus-visible{color:var(--goldh)}
   /* Línea de origen (7-12-2026): la objeción nº 1 de una marca sin reseñas es «¿quién es RASH?». */
   .gorigen{margin:12px 0 0;font-size:.84em;line-height:1.65;color:#8b877f}
   .gorigen a{color:#f2ece1;text-decoration:none;border-bottom:1px solid rgba(201,191,174,.45);transition:color .3s}
@@ -1464,6 +1468,7 @@
     </div>
     <div class="flegal" role="navigation" aria-label="More information">
       <a href="/nosotros-en.html">About us</a>
+      <a href="/condiciones-en.html#shipping">Shipping &amp; returns</a>
       <a href="/condiciones-en.html">Terms of sale</a>
       <a href="/privacidad-en.html">Privacy</a>
       <a href="/aviso-legal-en.html">Legal notice</a>
@@ -1743,7 +1748,10 @@
      Con FORM_KEY vacía NO cambia nada: el botón sigue siendo "Pedir por WhatsApp". Por eso se
      puede subir la página antes de tener la clave. */
   var FORM_KEY = '5beacb84-3536-4c6c-8688-034fd03afe76';   // Web3Forms, pedida el 6-12-2026. Es pública a propósito (va en la página).
-  var NOTA_PAGO = 'Secure card payment · delivery in Spain included · arrives in 1\u00a0week · 14\u00a0days to return it';
+  var NOTA_PAGO = 'Secure card payment · delivery in Spain included · arrives in 1\u00a0week · ';
+  /* El final de la nota es un enlace (12-12-2026, lo pidió ella): lleva al apartado de
+     devoluciones de las condiciones, en otra pestaña para no perder la gorra. */
+  var NOTA_DEVOL = '14\u00a0days to return it', NOTA_DEVOL_URL = '/condiciones-en.html#returns';
   var WA = 'https://wa.me/34635393723?text=';
   /* ⬆️ ----------------------------------------------------------------------------------- */
 
@@ -2516,7 +2524,13 @@
     cta.setAttribute('rel', 'noopener');
     cta.textContent = 'Place order';
     cta.addEventListener('click', function(e){ e.preventDefault(); abrePedido(cfg); });
-    if (nota) nota.textContent = NOTA_PAGO;
+    if (nota){
+      nota.textContent = NOTA_PAGO;
+      var devol = document.createElement('a');
+      devol.href = NOTA_DEVOL_URL; devol.target = '_blank'; devol.rel = 'noopener';
+      devol.textContent = NOTA_DEVOL;
+      nota.appendChild(devol);
+    }
   }
   }
 
