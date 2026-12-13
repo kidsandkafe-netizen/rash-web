@@ -3,6 +3,38 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- IDIOMA PARA QUIEN LLEGA DESDE INSTAGRAM / FACEBOOK (12-dic-2026).
+     El anuncio de Instagram trae aqui a gente de fuera. Si su movil (o la app) no esta
+     en espanol, catalan, gallego ni euskera, pasa a la pagina en ingles con lo mismo que
+     traia el enlace (?fbclid=..., #...).
+     - Solo dentro de la app de Instagram/Facebook, o con el clic de un anuncio (fbclid).
+       Google y los buscadores no lo ven; quien entra normal ve esta pagina como siempre.
+     - Quien llega desde otra pagina de la web (por ejemplo, pulsa "ES" en la inglesa)
+       se queda en espanol, y no se le vuelve a mandar en toda la visita.
+     - La portada (index.html) manda aqui; eso cuenta como llegar de fuera.
+     Va arriba del todo para que salte antes de cargar nada. -->
+<script>
+(function () {
+  try {
+    var ua = navigator.userAgent || '';
+    var deMeta = /Instagram|FBAN|FBAV|FB_IAB/i.test(ua) || /[?&]fbclid=/.test(location.search);
+    if (!deMeta || /bot|crawl|spider|slurp|lighthouse|headless/i.test(ua)) return;
+    var ref = document.referrer || '';
+    var casa = location.protocol + '//' + location.host + '/';
+    if (ref.indexOf(casa) === 0 && !/^(index\.html)?([?#]|$)/.test(ref.slice(casa.length))) {
+      try { sessionStorage.setItem('rf-idioma', 'es'); } catch (e) {}
+      return;
+    }
+    try { if (sessionStorage.getItem('rf-idioma') === 'es') return; } catch (e) {}
+    var idiomas = [].concat(navigator.languages || [], navigator.language || []);
+    for (var i = 0; i < idiomas.length; i++) {
+      if (/^(es|ca|gl|eu)\b/i.test(idiomas[i])) return;
+    }
+    if (/[\s;\/(](es|ca|gl|eu)_[A-Za-z]{2}\b/.test(ua)) return;
+    location.replace('gorra-en.html' + location.search + location.hash);
+  } catch (e) {}
+})();
+</script>
 <title>RASH Ferro · Ónix y Nox · gorras de edición</title>
 <meta name="description" content="Gorras RASH Ferro en stock: seis paneles, cabeza de caballo bordada en hilo plata, visera plana o curva. Edición 2026. Desde 49 €." />
 <link rel="canonical" href="https://rashferro.com/gorra.html" />
