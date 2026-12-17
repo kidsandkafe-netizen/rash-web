@@ -44,7 +44,7 @@
   "@type": "Product",
   "name": "Nox cap · RASH Ferro",
   "image": [
-    "https://rashferro.com/spin360-visera/08.jpg",
+    "https://rashferro.com/spin360-visera/07.jpg",
     "https://rashferro.com/img/og-gorra.jpg"
   ],
   "description": "Six-panel cap in polyester twill, with the faceted horse head embroidered in silver thread on black cloth. Curved brim, low profile and a back closure. In stock, ships from Spain. 2026 Edition.",
@@ -1131,9 +1131,9 @@
     .pbb{padding:0 16px;letter-spacing:.2em}
   }
 </style>
-  <!-- La foto de frente de Nox (cuadro 08, juego pequeño). El ?v=64 tiene que ser el mismo que el src
+  <!-- La foto de frente de Nox (cuadro 07, juego pequeño). El ?v=64 tiene que ser el mismo que el src
        del <img id="bspin"> de abajo y el `ver` de su montaVisor. -->
-  <link rel="preload" as="image" href="spin360-visera-s/08.jpg?v=64" fetchpriority="high">
+  <link rel="preload" as="image" href="spin360-visera-s/07.jpg?v=64" fetchpriority="high">
 </head>
 <body class="pp">
   <div class="bg"></div>
@@ -1199,7 +1199,7 @@
                el unico que pinta el navegador al abrir la pagina, antes de que corra nada.
                Si se queda atras, lo primero que se ve es la copia vieja en cache y parece que
                no ha cambiado nada por mucho que se rehagan las 72. -->
-          <img id="bspin" src="spin360-visera-s/08.jpg?v=64" draggable="false" alt=""
+          <img id="bspin" src="spin360-visera-s/07.jpg?v=64" draggable="false" alt=""
                decoding="sync" fetchpriority="high">
           <!-- Mismo motivo que en la gorra de arriba: `sync` a proposito, no `async`. -->
           <img id="bspin2" draggable="false" alt="" aria-hidden="true" decoding="sync">
@@ -2473,7 +2473,7 @@
        pequeño ya llena la pantalla y las grandes se piden sólo al ampliar: ver `bastaPeq`
        en eligeJuego(). Así nadie espera 28 MB para mover la gorra y la calidad al ampliar
        es la misma.  La gorra 1 no lleva esta clave (8-12-2026: se probo y se quito, ver arriba). */
-    ver:'?v=64', grande:'spin360-visera', peq:'spin360-visera-s', ancho:2034, frente:8, foco:0.369,
+    ver:'?v=64', grande:'spin360-visera', peq:'spin360-visera-s', ancho:2034, frente:7, foco:0.369,   // 17-12-2026: 7 y no 8, lo pidio Barbara: en el 08 el caballo se ve torcido. La medida del eje (comentario de arriba) no cambia.
     sube:true,
     /* evita: cuadros donde no se puede quedar parada, por el bordado roto de la copa.
        Ver el comentario de `asentable`. Vaciar la lista deja el visor como estaba.
