@@ -10,7 +10,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://rashferro.com/gorra.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <image:image>
       <image:loc>https://rashferro.com/img/og-gorra.jpg</image:loc>
       <image:title>Gorra RASH Ferro · cabeza de caballo bordada en hilo plata</image:title>
@@ -18,10 +18,42 @@
   </url>
   <url>
     <loc>https://rashferro.com/gorra-en.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <image:image>
       <image:loc>https://rashferro.com/img/og-gorra.jpg</image:loc>
       <image:title>RASH Ferro cap · horse head embroidered in silver thread</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rashferro.com/gorra-onix.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image>
+      <image:loc>https://rashferro.com/spin360/17.jpg</image:loc>
+      <image:title>Gorra Ónix de RASH Ferro · visera plana, hilo plata</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rashferro.com/gorra-nox.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image>
+      <image:loc>https://rashferro.com/img/og-gorra.jpg</image:loc>
+      <image:title>Gorra Nox de RASH Ferro · visera curva, hilo plata</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rashferro.com/gorra-onix-en.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image>
+      <image:loc>https://rashferro.com/spin360/17.jpg</image:loc>
+      <image:title>RASH Ferro Ónix cap · flat brim, silver thread</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rashferro.com/gorra-nox-en.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image>
+      <image:loc>https://rashferro.com/img/og-gorra.jpg</image:loc>
+      <image:title>RASH Ferro Nox cap · curved brim, silver thread</image:title>
     </image:image>
   </url>
   <url>
